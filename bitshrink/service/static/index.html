@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitShrink</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>BitShrink</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab" data-view="v-desk" aria-selected="false" id="tab-desk" hidden>Arhivator</button>
+    <button role="tab" class="tab on" data-view="v-comp" aria-selected="true">Fișiere</button>
+    <button role="tab" class="tab" data-view="v-bits" aria-selected="false" id="tab-bits">Bit cu bit</button>
+    <button role="tab" class="tab" data-view="v-lab" aria-selected="false">Compară</button>
+    <button role="tab" class="tab" data-view="v-algo" aria-selected="false">Algoritmi</button>
+    <a class="tab" id="about" href="/despre/" hidden>Despre proiect</a>
+    <button class="tab more" id="tab-more" type="button" hidden aria-expanded="false" title="Comparații, algoritmi și animații: pentru cine vrea să afle cum funcționează">Mai mult ▾</button>
+  </nav>
+</header>
+
+<main>
+  <section id="v-desk" class="view" hidden>
+    <div class="tb" role="toolbar" aria-label="Acțiuni">
+      <button id="d-pack" class="tbb mare" data-icon="pack" title="Fă o arhivă din fișierele selectate">Comprimă</button>
+      <button id="d-unpack" class="tbb mare" data-icon="unpack" title="Scoate fișierele din arhiva selectată">Extrage</button>
+      <button id="d-view" class="tbb" data-icon="eye" title="Vezi ce conține arhiva, fără să o extragi">Vezi conținutul</button>
+      <button id="d-test" class="tbb" data-icon="test" title="Verifică dacă arhiva e întreagă, fără să scrie nimic">Testează</button>
+      <button id="d-info" class="tbb" data-icon="info" title="Detalii despre ce ai selectat">Informații</button>
+      <span class="grow"></span>
+      <button id="d-help" class="tbb" data-icon="help" title="Cum se folosește BitShrink">Ajutor</button>
+    </div>
+    <div class="addr">
+      <button id="d-back" class="ib" data-icon="back" title="Înapoi" aria-label="Înapoi"></button>
+      <button id="d-up" class="ib" data-icon="up" title="Un nivel mai sus (Backspace)" aria-label="Un nivel mai sus"></button>
+      <nav id="d-crumbs" class="crumbs" aria-label="Unde ești"></nav>
+      <input id="d-path" spellcheck="false" autocomplete="off" aria-label="Calea folderului" hidden>
+      <button id="d-edit" class="ib" data-icon="edit" title="Scrie calea de mână" aria-label="Scrie calea"></button>
+      <button id="d-refresh" class="ib" data-icon="refresh" title="Reîncarcă" aria-label="Reîncarcă"></button>
+    </div>
+    <div id="d-archbar" class="archbar" hidden></div>
+    <div class="desk">
+      <nav id="d-places" class="places" aria-label="Locuri"></nav>
+      <div id="d-files" class="files" tabindex="0" aria-label="Fișiere">
+        <table><thead><tr>
+          <th data-sort="name" class="sort">Nume</th><th data-sort="size" class="sort num">Mărime</th>
+          <th data-sort="mtime" class="sort">Modificat</th><th data-sort="type" class="sort">Tip</th>
+        </tr></thead><tbody id="d-rows"></tbody></table>
+        <div id="d-empty" class="empty" hidden></div>
+      </div>
+      <aside id="d-side" class="side" aria-live="polite"></aside>
+    </div>
+    <div class="statusbar"><span id="d-status"></span><span id="d-hint" class="hint"></span></div>
+  </section>
+
+  <section id="v-comp" class="view">
+    <div class="hero">
+      <h1>Trage un fișier sau un folder. Restul îl face BitShrink.</h1>
+      <p>Un fișier sau un folder întreg este comprimat cu algoritmul care câștigă pe el, măsurat pe conținut. O arhivă <code>.bshk</code> este verificată și restaurată. Fără pierderi: fiecare arhivă este verificată SHA-256.</p>
+    </div>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="files" type="file" multiple hidden>
+      <strong>Trage fișierele sau folderele aici</strong>
+      <span>sau apasă pentru a alege: orice fișier sau folder pentru comprimare, arhive .bshk pentru restaurare</span>
+    </label>
+    <div class="drop-alt">
+      <input id="folder-in" type="file" webkitdirectory multiple hidden>
+      <button id="pick-folder" class="ghost" type="button">Comprimă un folder…</button>
+      <span>Folderul devine o singură arhivă <code>.tar.bshk</code>, cu toate subfolderele.</span>
+    </div>
+    <div class="bar">
+      <label>Obiectiv
+        <select id="objective">
+          <option value="maxim">Arhivă cât mai mică</option>
+          <option value="echilibrat" selected>Echilibrat</option>
+          <option value="rapid">Cât mai rapid</option>
+        </select>
+      </label>
+      <label class="grow">Parolă (opțional; completeaz-o înainte de a adăuga fișierul)
+        <input id="password" type="password" autocomplete="new-password" placeholder="fără parolă">
+      </label>
+      <label class="check"><input id="manual" type="checkbox"> Aleg eu metoda</label>
+      <button id="all" class="ghost" hidden>Comprimă tot</button>
+      <a id="bundle" class="ghost btn" hidden>Descarcă tot</a>
+    </div>
+    <div id="shell" class="note" hidden>
+      <span id="shell-text">Și mai simplu: clic dreapta pe un fișier sau folder → „Comprimă cu BitShrink” (pe macOS: Quick Actions), iar pe o arhivă .bshk → „Dezarhivează cu BitShrink”. Rezultatul apare lângă original.</span>
+      <button id="shell-on" class="ghost">Adaugă în meniul de clic dreapta</button>
+      <button id="shell-off" class="ghost">Scoate</button>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+  </section>
+
+  <section id="v-lab" class="view" hidden>
+    <div class="hero">
+      <h1>Pune algoritmii să concureze pe aceleași date.</h1>
+      <p>Fiecare algoritm comprimă, decomprimă și este verificat pe același eșantion. Urmărești cursa pe măsură ce fișierul e parcurs, pui doi algoritmi față în față și vezi decizie cu decizie cum lucrează fiecare.</p>
+    </div>
+    <div class="bar">
+      <label class="grow">Date
+        <select id="lab-demo"></select>
+      </label>
+      <label>Eșantion
+        <select id="lab-sample">
+          <option value="64">primii 64 KB</option>
+          <option value="256" selected>primii 256 KB</option>
+          <option value="1024">primul 1 MB</option>
+        </select>
+      </label>
+      <label class="ghost btn" id="lab-pick">Fișierul meu…<input id="lab-file" type="file" hidden></label>
+      <button id="lab-go" class="pri">Pornește comparația</button>
+    </div>
+    <div id="lab-algos" class="chips" role="group" aria-label="Algoritmi comparați"></div>
+    <div id="lab-status" aria-live="polite"></div>
+    <div id="lab-out"></div>
+  </section>
+
+  <section id="v-bits" class="view" hidden>
+    <div class="hero">
+      <h1>Cum devine fiecare bit o fracțiune de bit.</h1>
+      <p>Codorul aritmetic real al BitShrink, pas cu pas, pe primii octeți ai fișierului: modelul prezice fiecare bit, intervalul se îngustează după bitul care vine, iar octeții comprimați ies pe măsură ce intervalul devine destul de mic. Un bit ghicit costă mult sub un bit; o surpriză costă mai mult.</p>
+    </div>
+    <div class="bar">
+      <label class="grow">Date
+        <select id="bits-demo"></select>
+      </label>
+      <label>Model
+        <select id="bits-order">
+          <option value="0">ordin 0: fără context</option>
+          <option value="1" selected>ordin 1: după octetul anterior</option>
+          <option value="2">ordin 2: după ultimii 2 octeți</option>
+        </select>
+      </label>
+      <label>Octeți
+        <select id="bits-limit">
+          <option value="256">256</option>
+          <option value="1024" selected>1024</option>
+          <option value="4096">4096</option>
+        </select>
+      </label>
+      <label class="ghost btn" id="bits-pick">Fișierul meu…<input id="bits-file" type="file" hidden></label>
+      <button id="bits-go" class="pri">Pornește animația</button>
+    </div>
+    <div id="bits-status" aria-live="polite"></div>
+    <div id="bits-out"></div>
+  </section>
+
+  <section id="v-algo" class="view" hidden>
+    <div class="hero"><h1>Ce rulează în spate</h1><p>Fiecare algoritm, animat pas cu pas ca un arbore, și ce câștigă pe fișierele pe care oamenii le comprimă cel mai des.</p></div>
+    <div id="explain"></div>
+    <div id="tipuri"></div>
+    <div id="catalog" class="grid"></div>
+  </section>
+</main>
+<footer>Fișierele se șterg automat după o oră. Recomandările sunt măsurate; pe fișiere mari, estimate pe eșantioane.</footer>
+<script src="boot.js"></script>
+<script src="folder.js"></script>
+<script src="tipuri.js"></script>
+<script src="explain.js"></script>
+<script src="app.js"></script>
+<script src="labview.js"></script>
+<script src="lab.js"></script>
+<script src="bitview.js"></script>
+<script src="bits.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

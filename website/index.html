@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitShrink</title>
+<meta name="description" content="BitShrink: compresie fără pierderi. Compară algoritmii pe date reale, inclusiv SCA, algoritmul echipei.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>BitShrink</a>
+  <nav aria-label="Secțiuni">
+    <a href="#compara">Compară</a>
+    <a href="#sca">SCA</a>
+    <a href="#algoritmi">Algoritmi</a>
+    <a href="#proiect">Proiectul</a>
+    <a href="#instalare">Instalare</a>
+    <a href="aplicatie/">Încearcă în browser</a>
+  </nav>
+  <a class="btn pri" id="open-app" href="#instalare">Deschide aplicația</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Proiect de an · UTM · Securitate Informațională</p>
+      <h1>Fiecare bit e o decizie. <span>Niciuna luată la întâmplare.</span></h1>
+      <p class="lead">BitShrink comprimă fără pierderi text, imagini și video și îți arată, pe datele tale, care algoritm câștigă și de ce. Niciun algoritm nu ia „cea mai lungă potrivire” pe loc și niciunul nu folosește coduri Huffman.</p>
+      <div class="cta">
+        <a class="btn pri" href="#compara">Vezi algoritmii concurând</a>
+        <a class="btn ghost" href="aplicatie/">Comprimă un fișier acum, în browser</a>
+        <a class="btn ghost" href="#instalare">Instalează pe Windows, macOS sau Linux</a>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="hero-demo sec" aria-label="Demonstrație: cursa algoritmilor pe un log de server">
+      <p class="demo-cap" id="hero-cap"></p>
+      <div id="hero-race"></div>
+    </div>
+  </section>
+
+  <section class="band" id="problema">
+    <div>
+      <h2>Problema</h2>
+      <p>Pozele, videoclipurile și documentele mari umplu rapid spațiul de stocare și depășesc des limita de la e-mail sau din aplicațiile de mesagerie. Trimise necomprimat prin date mobile, durează mult și consumă abonamentul.</p>
+    </div>
+    <div>
+      <h2>Ce face BitShrink</h2>
+      <p>Detectează tipul fișierului, rulează algoritmii potriviți pe conținutul lui și păstrează varianta cea mai mică. La restaurare, fișierul revine identic bit cu bit, verificat cu SHA-256.</p>
+    </div>
+    <div>
+      <h2>Ce nu poate face nimeni</h2>
+      <p>Un JPEG sau un MP4 este deja comprimat cu pierderi. Fără pierderi nu mai rămâne aproape nimic de câștigat pe el, iar aplicația o spune deschis în loc să promită.</p>
+    </div>
+  </section>
+
+  <section id="compara">
+    <div class="sec-head">
+      <h2>Compară algoritmii</h2>
+      <p>Cifrele de mai jos sunt măsurate, nu estimate: fiecare algoritm a comprimat, a decomprimat și a fost verificat pe același eșantion. Alege un tip de date, apoi urmărește cursa, pune doi algoritmi față în față și redă deciziile unuia dintre ei.</p>
+    </div>
+    <div class="settabs" id="settabs" role="tablist" aria-label="Tipul de date"></div>
+    <div id="lab-out"></div>
+    <p class="fine" id="measured"></p>
+  </section>
+
+  <section id="sca">
+    <div class="sec-head">
+      <h2>SCA: algoritmul echipei</h2>
+      <p>SCA vine de la Sandu, Costea și Alex și, la fel de bine, de la cele trei părți ale lui: <b>S</b>tatistic, <b>C</b>opiere, <b>A</b>rbitraj. Două feluri de a coda aceiași octeți concurează la fiecare poziție, iar un drum de cost minim alege între ele.</p>
+    </div>
+    <div class="sca-grid">
+      <article class="step s"><span>S</span><h3>Statistic</h3><p>Un model de context mixing prezice fiecare bit din ce a văzut până atunci. Pentru fiecare octet rezultă costul exact, −log₂ p. Contextele de aliniere păstrează ultima distanță de potrivire și după o nepotrivire.</p></article>
+      <article class="step c"><span>C</span><h3>Copiere</h3><p>Căutarea găsește, pentru fiecare poziție, toate locurile anterioare de unde s-ar putea copia și toate lungimile utile, nu doar pe cea mai lungă. O copiere costă un jeton: lungime și distanță, sau repetarea ultimei distanțe.</p></article>
+      <article class="step a"><span>A</span><h3>Arbitraj</h3><p>Pozițiile devin nodurile unui graf. Un octet prezis este o muchie scurtă cu costul de la S, o copiere este o muchie lungă cu prețul jetonului. Arhiva este drumul cel mai ieftin, recalculat cu prețuri actualizate și ales după costul exact.</p></article>
+    </div>
+    <figure class="diagram" aria-label="Schema algoritmului SCA">
+      <svg viewBox="0 0 860 190" class="dg" role="img">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs>
+        <rect x="6" y="70" width="120" height="50" rx="8" class="dg-box"/><text x="66" y="100" class="dg-t" text-anchor="middle">octeții de intrare</text>
+        <rect x="196" y="14" width="210" height="58" rx="8" class="dg-box s"/><text x="301" y="38" class="dg-t" text-anchor="middle">S · model statistic</text><text x="301" y="57" class="dg-s" text-anchor="middle">costul fiecărui octet, în biți</text>
+        <rect x="196" y="118" width="210" height="58" rx="8" class="dg-box c"/><text x="301" y="142" class="dg-t" text-anchor="middle">C · candidați de copiere</text><text x="301" y="161" class="dg-s" text-anchor="middle">toate lungimile și distanțele utile</text>
+        <rect x="476" y="56" width="200" height="78" rx="8" class="dg-box a"/><text x="576" y="86" class="dg-t" text-anchor="middle">A · drum de cost minim</text><text x="576" y="105" class="dg-s" text-anchor="middle">recalculat cu prețuri noi,</text><text x="576" y="121" class="dg-s" text-anchor="middle">ales după costul exact</text>
+        <rect x="738" y="70" width="116" height="50" rx="8" class="dg-box"/><text x="796" y="92" class="dg-t" text-anchor="middle">codor aritmetic</text><text x="796" y="109" class="dg-s" text-anchor="middle">−log₂ p pe bit</text>
+        <path d="M126 86 L196 46" class="dg-line" marker-end="url(#ar)"/><path d="M126 104 L196 146" class="dg-line" marker-end="url(#ar)"/>
+        <path d="M406 43 L476 82" class="dg-line" marker-end="url(#ar)"/><path d="M406 147 L476 110" class="dg-line" marker-end="url(#ar)"/>
+        <path d="M676 95 L738 95" class="dg-line" marker-end="url(#ar)"/>
+      </svg>
+    </figure>
+    <div class="two">
+      <div>
+        <h3>Ce a ieșit la măsurători</h3>
+        <div class="tbl"><table id="sca-table"></table></div>
+        <p class="fine">Procent din eșantion; mai mic înseamnă mai bine. Cu verde, cel mai bun rezultat de pe rând.</p>
+      </div>
+      <div>
+        <h3>Unde câștigă și unde nu</h3>
+        <ul class="plain" id="sca-notes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="algoritmi">
+    <div class="sec-head">
+      <h2>Cum lucrează algoritmii</h2>
+      <p>Fiecare algoritm, animat pas cu pas ca un arbore: variantele dintre care alege, cât costă fiecare și ramura câștigătoare. Mai jos, ce câștigă fiecare pe tipurile de fișiere comprimate cel mai des, măsurat. Apasă „▶ Vezi cum lucrează” pe oricare algoritm.</p>
+    </div>
+    <div id="explain"></div>
+    <div id="tipuri"></div>
+    <div class="algos" id="algos"></div>
+  </section>
+
+  <section id="proiect">
+    <div class="sec-head">
+      <h2>Proiectul</h2>
+      <p>Tema „Aplicația BitShrink”, Departamentul Ingineria Software, programul Securitate Informațională. Echipa: Avram Alexandru (SI-251), Bulai Constantin (SI-251), Ivasenco Alex (TI-251).</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Scop</h3>
+        <p>Dezvoltarea unei aplicații software pentru compresia și decompresia datelor (text, imagine și video), care reduce dimensiunea acestora fără pierderea datelor.</p>
+        <h3>Entitățile sistemului</h3>
+        <ul class="plain">
+          <li><b>Utilizatorul</b> alege fișierele, obiectivul și metoda.</li>
+          <li><b>Fișierul de intrare</b>: text, imagine sau video, cu tip detectat din conținut.</li>
+          <li><b>Parametrii de compresie</b>: algoritm, lanț de transformări, valori reglabile.</li>
+          <li><b>Arhiva .bshk</b>: antet, date comprimate, etichetă SHA-256 sau HMAC.</li>
+          <li><b>Rezultatul comparației</b>: mărimi, rate, timpi, verificare, decizii.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cele 12 obiective din propunere</h3>
+        <ol class="goals" id="goals"></ol>
+      </div>
+    </div>
+    <div class="two">
+      <figure class="diagram">
+        <figcaption>Cazuri de utilizare</figcaption>
+        <svg viewBox="0 0 420 300" class="dg" role="img" aria-label="Diagrama cazurilor de utilizare">
+          <circle cx="40" cy="120" r="12" class="dg-actor"/><path d="M40 132V170M20 146H60M40 170L24 196M40 170L56 196" class="dg-line"/><text x="40" y="216" class="dg-s" text-anchor="middle">Utilizator</text>
+          <rect x="110" y="8" width="300" height="284" rx="10" class="dg-frame"/><text x="260" y="26" class="dg-s" text-anchor="middle">BitShrink</text>
+          <g class="uc"><ellipse cx="260" cy="54" rx="118" ry="17"/><text x="260" y="58" text-anchor="middle">Încarcă fișiere</text></g>
+          <g class="uc"><ellipse cx="260" cy="94" rx="118" ry="17"/><text x="260" y="98" text-anchor="middle">Alege metoda și parametrii</text></g>
+          <g class="uc"><ellipse cx="260" cy="134" rx="118" ry="17"/><text x="260" y="138" text-anchor="middle">Comprimă și descarcă arhiva</text></g>
+          <g class="uc"><ellipse cx="260" cy="174" rx="118" ry="17"/><text x="260" y="178" text-anchor="middle">Restaurează și verifică</text></g>
+          <g class="uc"><ellipse cx="260" cy="214" rx="118" ry="17"/><text x="260" y="218" text-anchor="middle">Compară algoritmii</text></g>
+          <g class="uc"><ellipse cx="260" cy="254" rx="118" ry="17"/><text x="260" y="258" text-anchor="middle">Adaugă un algoritm (dezvoltator)</text></g>
+          <path d="M62 140L142 54M62 144L142 94M62 148L142 134M62 152L142 174M62 156L142 214M62 160L142 254" class="dg-line thin"/>
+        </svg>
+      </figure>
+      <figure class="diagram">
+        <figcaption>Fluxul datelor</figcaption>
+        <svg viewBox="0 0 420 300" class="dg" role="img" aria-label="Diagrama fluxului de date">
+          <rect x="10" y="14" width="120" height="38" rx="6" class="dg-box"/><text x="70" y="38" class="dg-t" text-anchor="middle">Fișier</text>
+          <rect x="150" y="14" width="120" height="38" rx="19" class="dg-box a"/><text x="210" y="38" class="dg-t" text-anchor="middle">1 Detectare tip</text>
+          <rect x="290" y="14" width="120" height="38" rx="19" class="dg-box a"/><text x="350" y="38" class="dg-t" text-anchor="middle">2 Transformări</text>
+          <rect x="290" y="92" width="120" height="38" rx="19" class="dg-box a"/><text x="350" y="116" class="dg-t" text-anchor="middle">3 Codare</text>
+          <rect x="150" y="92" width="120" height="38" rx="19" class="dg-box a"/><text x="210" y="116" class="dg-t" text-anchor="middle">4 Împachetare</text>
+          <rect x="10" y="92" width="120" height="38" rx="6" class="dg-box"/><text x="70" y="116" class="dg-t" text-anchor="middle">Arhivă .bshk</text>
+          <rect x="10" y="170" width="120" height="38" rx="19" class="dg-box a"/><text x="70" y="194" class="dg-t" text-anchor="middle">5 Decodare</text>
+          <rect x="150" y="170" width="120" height="38" rx="19" class="dg-box a"/><text x="210" y="194" class="dg-t" text-anchor="middle">6 Verificare</text>
+          <rect x="290" y="170" width="120" height="38" rx="6" class="dg-box"/><text x="350" y="194" class="dg-t" text-anchor="middle">Fișier restaurat</text>
+          <rect x="150" y="248" width="260" height="38" rx="6" class="dg-box s"/><text x="280" y="272" class="dg-t" text-anchor="middle">Mărimi, timpi, decizii → comparații</text>
+          <path d="M130 33H150M270 33H290M350 52V92M290 111H270M150 111H130M70 130V170M130 189H150M270 189H290" class="dg-line" marker-end="url(#ar)"/>
+          <path d="M350 130V248M210 208V248" class="dg-line thin" marker-end="url(#ar)"/>
+          <text x="356" y="150" class="dg-s">SHA-256</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="securitate" class="band">
+    <div><h2>Integritate</h2><p>Fiecare arhivă poartă o etichetă SHA-256 peste antet și date. După restaurare, conținutul este verificat din nou, separat.</p></div>
+    <div><h2>Autenticitate</h2><p>Cu parolă, eticheta devine HMAC-SHA-256 cu cheie derivată prin scrypt: o arhivă modificată intenționat este respinsă.</p></div>
+    <div><h2>Arhive ostile</h2><p>Antetul este validat strict, dimensiunile declarate sunt comparate cu maximul posibil, iar decodoarele C sunt testate prin fuzzing.</p></div>
+  </section>
+
+  <section id="instalare">
+    <div class="sec-head">
+      <h2>Instalare</h2>
+      <p>Se folosește ca un arhivator obișnuit, pe Windows, macOS și Linux. Rulează doar pe calculatorul tău; fișierele nu pleacă nicăieri.</p>
+    </div>
+    <div class="os">
+      <article><h3>1. Clic dreapta</h3><p>Pe orice fișier sau folder: <b>Comprimă cu BitShrink</b>. Arhiva <code>.bshk</code> apare lângă original, făcută cu metoda care a câștigat la măsurători.</p></article>
+      <article><h3>2. Dublu-clic</h3><p>Pe o arhivă <code>.bshk</code>: este verificată și restaurată în același loc. Nimic nu este suprascris vreodată.</p></article>
+      <article><h3>3. Sau trage fișierul</h3><p>Peste iconița aplicației ori în fereastra ei. De acolo se ajunge și la comparația animată a algoritmilor.</p></article>
+    </div>
+    <div class="os" id="os">
+      <article><h3>Windows</h3><p>Rulează <code>BitShrink-…-Setup-windows-x64.exe</code>: se instalează doar pentru tine, fără drepturi de administrator, și adaugă „Comprimă cu BitShrink” la clic dreapta.</p></article>
+      <article><h3>macOS</h3><p>Deschide <code>BitShrink-…-macos-universal.dmg</code> și trage BitShrink în Applications (prima dată: clic dreapta, Open). Merge pe Apple Silicon și pe Intel.</p></article>
+      <article><h3>Linux</h3><p><code>sudo dnf install ./bitshrink-….x86_64.rpm</code> (Fedora, openSUSE). Arhivele <code>.bshk</code> se deschid apoi cu dublu-clic.</p></article>
+      <article><h3>În browser</h3><p>Fără instalare: <a href="aplicatie/">aplicația rulează în pagină</a>, în WebAssembly. Fișierul nu pleacă de pe calculatorul tău.</p></article>
+    </div>
+    <p class="fine" id="links"></p>
+  </section>
+</main>
+<footer>BitShrink, proiect de an la APA, Universitatea Tehnică a Moldovei. Toate cifrele de pe pagină sunt măsurate de <code>scripts/build_site.py</code>.</footer>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="labview.js"></script>
+<script src="tipuri.js"></script>
+<script src="explain.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

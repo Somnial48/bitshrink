@@ -1,0 +1,39 @@
+name: Publica site-ul
+# Gazduieste folderul website/ pe GitHub Pages.
+# O singura data: Settings -> Pages -> Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", "native/**", "web/**", "bitshrink/service/static/**", "scripts/build_web.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # aplicatia din browser: libbitshrink compilata in WebAssembly (website/aplicatie/)
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: mymindstorm/setup-emsdk@v14
+        with: { version: "4.0.10" }
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/build_native.py
+      - run: python scripts/gazduieste_site.py        # masoara, compileaza WebAssembly, aduna totul in site-gata/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site-gata }
+      - id: deploy
+        uses: actions/deploy-pages@v4

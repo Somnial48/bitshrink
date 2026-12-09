@@ -1,0 +1,1 @@
+"""Serviciul web BitShrink."""

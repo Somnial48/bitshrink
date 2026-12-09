@@ -1,0 +1,90 @@
+name: Construieste aplicatia
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  test-si-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, nume: windows-x64 }
+          - { os: macos-latest, nume: macos-universal }
+          - { os: ubuntu-latest, nume: linux-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: "Pachete de dezvoltare (Linux: GTK, WebKitGTK, rpmbuild)"
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev rpm
+      - name: Inno Setup (instalatorul Windows)
+        if: runner.os == 'Windows'
+        run: if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      # testele: versiunea Python ca referinta, iar libbitshrink si aplicatia C verificate fata de ea
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/build_native.py
+      - run: python -m pytest tests -q
+      - run: python scripts/package.py
+        env:
+          BITSHRINK_DMG_SIMPLU: "1"          # pe CI Finder nu poate aranja fereastra .dmg; imaginea ramane valida
+      - run: python scripts/build_mini.py      # bshk: programul mic, doar comprimare/decomprimare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BitShrink-${{ matrix.nume }}
+          path: |
+            dist/*.dmg
+            dist/*Setup*.exe
+            dist/*.rpm
+            dist/BitShrink/
+            dist/bshk/
+
+  android:
+    # APK: interfata + libbitshrink in WebAssembly (emscripten), apoi aapt2/d8/apksigner din SDK-ul runner-ului
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: mymindstorm/setup-emsdk@v14
+        with: { version: "4.0.10" }
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/build_native.py
+      - run: python scripts/build_web.py
+      - run: python scripts/build_apk.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BitShrink-android
+          path: dist/*.apk
+
+  publica-pachetele:
+    # la un tag v*: .dmg, instalatorul .exe si .rpm direct, plus varianta portabila si bshk (zip fara comprimare)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test-si-build, android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: pachete }
+      - run: |
+          cd pachete
+          for d in */; do
+            if [ -d "$d/BitShrink" ]; then (cd "$d/BitShrink" && zip -0 -qry "../../${d%/}-portabil.zip" .); fi
+            n=${d%/}
+            if [ -d "$d/bshk" ]; then (cd "$d/bshk" && zip -0 -qry "../../bshk-${n#BitShrink-}.zip" .); fi
+          done
+          find . \( -name '*.dmg' -o -name '*Setup*.exe' -o -name '*.rpm' -o -name '*.apk' \) -exec mv {} . \;
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pachete/*.dmg
+            pachete/*Setup*.exe
+            pachete/*.rpm
+            pachete/*.apk
+            pachete/*-portabil.zip
+            pachete/bshk-*.zip

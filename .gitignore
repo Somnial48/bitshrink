@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+dist/
+build/
+bitshrink/_native/
+*.bshk
+website/aplicatie/
+site-gata/
+site-gata.zip
+website/bitshrink-site.html
+demo-prezentare/

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BitShrink pentru Android: aceeasi aplicatie ca site-ul (libbitshrink in WebAssembly), cu fisierele incluse in
+     APK. Comprimarea si restaurarea ruleaza pe telefon; nimic nu pleaca de pe el (fara permisiunea INTERNET). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="md.utm.bitshrink"
+    android:versionCode="300"
+    android:versionName="3.0.0">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+
+    <application
+        android:label="BitShrink"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:theme="@style/Tema"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- „Trimite catre BitShrink” din alte aplicatii (Fisiere, Galerie...): un fisier sau mai multe -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- deschiderea arhivelor .bshk -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.bshk" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

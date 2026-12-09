@@ -1,0 +1,12 @@
+numpy>=1.24
+Pillow>=9.0
+opencv-python>=4.5   # pentru fisiere video (modul pixeli)
+# serviciul web si aplicatia desktop
+fastapi>=0.110
+uvicorn>=0.30
+python-multipart>=0.0.9
+pywebview>=5.0      # fereastra nativa a aplicatiei (WKWebView pe macOS, WebView2 pe Windows)
+# laboratorul Streamlit (app.py)
+pandas>=2.0
+plotly>=5.20
+streamlit>=1.50

@@ -1,0 +1,764 @@
+{
+  ".github/workflows/build.yml": {
+    "mtime": 1795262665.3348823,
+    "seen": 1795263379.7647512,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  ".github/workflows/site.yml": {
+    "mtime": 1795288990.3676264,
+    "seen": 1795290200.326431,
+    "ast_hash": "91e440a4515dce160819cd2abb3e273c",
+    "semantic_hash": ""
+  },
+  "app.py": {
+    "mtime": 1794842411.0,
+    "seen": 1795260189.103319,
+    "ast_hash": "9e047e7641e14ad7f45b5f8bf3ba83ce",
+    "semantic_hash": "9e047e7641e14ad7f45b5f8bf3ba83ce"
+  },
+  "bitshrink/__init__.py": {
+    "mtime": 1794250650.0,
+    "seen": 1795260189.1033201,
+    "ast_hash": "c481daeb92b3b9393e9d9f100da4714e",
+    "semantic_hash": "c481daeb92b3b9393e9d9f100da4714e"
+  },
+  "bitshrink/advisor.py": {
+    "mtime": 1795299490.236006,
+    "seen": 1795299690.1991591,
+    "ast_hash": "26b6421a03a3bf0e29c46b81d4e0d5f4",
+    "semantic_hash": ""
+  },
+  "bitshrink/algorithms/__init__.py": {
+    "mtime": 1794250650.0,
+    "seen": 1795260189.103322,
+    "ast_hash": "8ecfa233b7f5cbdd2c1334bb4a613d92",
+    "semantic_hash": "8ecfa233b7f5cbdd2c1334bb4a613d92"
+  },
+  "bitshrink/algorithms/arith.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103323,
+    "ast_hash": "b27d5d2bf8cec067053eea859dbe6887",
+    "semantic_hash": "b27d5d2bf8cec067053eea859dbe6887"
+  },
+  "bitshrink/algorithms/cm_mix.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103324,
+    "ast_hash": "c0404c26214ec80e659f7b57849ca6a3",
+    "semantic_hash": "c0404c26214ec80e659f7b57849ca6a3"
+  },
+  "bitshrink/algorithms/lz77_opt.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103325,
+    "ast_hash": "57737e5996c9bd7fe4bb696fb0c5ce5d",
+    "semantic_hash": "57737e5996c9bd7fe4bb696fb0c5ce5d"
+  },
+  "bitshrink/algorithms/lz_arith.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.1033258,
+    "ast_hash": "7a06140a72c88f6e66d42a4ae29cc259",
+    "semantic_hash": "7a06140a72c88f6e66d42a4ae29cc259"
+  },
+  "bitshrink/algorithms/lzw_fp.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103327,
+    "ast_hash": "df524dae4023d0ab7adc24d22a0dd3ed",
+    "semantic_hash": "df524dae4023d0ab7adc24d22a0dd3ed"
+  },
+  "bitshrink/algorithms/rle_opt.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103328,
+    "ast_hash": "1644b479c5fc75922bc39872a86453a2",
+    "semantic_hash": "1644b479c5fc75922bc39872a86453a2"
+  },
+  "bitshrink/algorithms/sca.py": {
+    "mtime": 1795298977.58404,
+    "seen": 1795299690.199918,
+    "ast_hash": "1c6bde9869ae3a53a1a2f5fdda8a893d",
+    "semantic_hash": ""
+  },
+  "bitshrink/algorithms/store.py": {
+    "mtime": 1794255586.0,
+    "seen": 1795260189.1033301,
+    "ast_hash": "a88a36c5045a8208523511a8fc253ce4",
+    "semantic_hash": "a88a36c5045a8208523511a8fc253ce4"
+  },
+  "bitshrink/bitstream.py": {
+    "mtime": 1794250652.0,
+    "seen": 1795260189.103331,
+    "ast_hash": "6738f2ad99db0a34a2595863fa550353",
+    "semantic_hash": "6738f2ad99db0a34a2595863fa550353"
+  },
+  "bitshrink/demo.py": {
+    "mtime": 1794257039.0,
+    "seen": 1795260189.103332,
+    "ast_hash": "e470c064e5c8c7ce186e1cea1a9ba269",
+    "semantic_hash": "e470c064e5c8c7ce186e1cea1a9ba269"
+  },
+  "bitshrink/detect.py": {
+    "mtime": 1794255093.0,
+    "seen": 1795260189.103332,
+    "ast_hash": "471199af841fa1e4a6bdc7dd46bebe22",
+    "semantic_hash": "471199af841fa1e4a6bdc7dd46bebe22"
+  },
+  "bitshrink/engine.py": {
+    "mtime": 1795296509.8883436,
+    "seen": 1795296799.201615,
+    "ast_hash": "ee175aa05d806ff5f540e98d4dba57be",
+    "semantic_hash": ""
+  },
+  "bitshrink/integrate.py": {
+    "mtime": 1794842413.0,
+    "seen": 1795260189.103334,
+    "ast_hash": "92c45af92666ad53460d6b655b492c1e",
+    "semantic_hash": "92c45af92666ad53460d6b655b492c1e"
+  },
+  "bitshrink/lab.py": {
+    "mtime": 1794842413.0,
+    "seen": 1795260189.103335,
+    "ast_hash": "69451659b4099282cade07644a97840a",
+    "semantic_hash": "69451659b4099282cade07644a97840a"
+  },
+  "bitshrink/media.py": {
+    "mtime": 1794254713.0,
+    "seen": 1795260189.1033359,
+    "ast_hash": "2c351235d0075ddfdd6d5e253a63ac93",
+    "semantic_hash": "2c351235d0075ddfdd6d5e253a63ac93"
+  },
+  "bitshrink/native.py": {
+    "mtime": 1795266870.8881412,
+    "seen": 1795266988.9806569,
+    "ast_hash": "cd74333b32d0c139006d416dddc2c9bb",
+    "semantic_hash": ""
+  },
+  "bitshrink/quick.py": {
+    "mtime": 1795296375.7508068,
+    "seen": 1795296799.201739,
+    "ast_hash": "7137a3728d9d6408b754e4d6a422f312",
+    "semantic_hash": ""
+  },
+  "bitshrink/registry.py": {
+    "mtime": 1795266870.8871546,
+    "seen": 1795266988.980659,
+    "ast_hash": "ef217f71a9e5e2366cd2b6a8252cd3fe",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/__init__.py": {
+    "mtime": 1794255312.0,
+    "seen": 1795260189.103339,
+    "ast_hash": "b0130a0cfd808d6827970cd005659be7",
+    "semantic_hash": "b0130a0cfd808d6827970cd005659be7"
+  },
+  "bitshrink/service/app.py": {
+    "mtime": 1795261888.5930185,
+    "seen": 1795263379.764787,
+    "ast_hash": "c2767accf4671065b12918521e7286af",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/jobs.py": {
+    "mtime": 1795296375.7514532,
+    "seen": 1795296799.2018418,
+    "ast_hash": "ca13bdac6c930659852723b8eaa70c38",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/app.js": {
+    "mtime": 1795296610.8347566,
+    "seen": 1795296799.201878,
+    "ast_hash": "34d6d6ea6d8e40853104414f727b8027",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/lab.js": {
+    "mtime": 1794842416.0,
+    "seen": 1795260189.103343,
+    "ast_hash": "1ba6bd50b7be1e230bea0bf028bbd437",
+    "semantic_hash": "1ba6bd50b7be1e230bea0bf028bbd437"
+  },
+  "bitshrink/service/static/labview.js": {
+    "mtime": 1794842417.0,
+    "seen": 1795260189.103343,
+    "ast_hash": "5708d482230f22236b43d5438fa932d4",
+    "semantic_hash": "5708d482230f22236b43d5438fa932d4"
+  },
+  "bitshrink/transforms/__init__.py": {
+    "mtime": 1794250654.0,
+    "seen": 1795260189.1033442,
+    "ast_hash": "2c0f8dfad5cae252e75af1c554f1e4bb",
+    "semantic_hash": "2c0f8dfad5cae252e75af1c554f1e4bb"
+  },
+  "bitshrink/transforms/advanced.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.103345,
+    "ast_hash": "8b721aa545a6ef77f71aacdd347c88e6",
+    "semantic_hash": "8b721aa545a6ef77f71aacdd347c88e6"
+  },
+  "bitshrink/transforms/bwt_mtf.py": {
+    "mtime": 1794254708.0,
+    "seen": 1795260189.1033459,
+    "ast_hash": "af4f73237ce7a1b756df771628f9e0af",
+    "semantic_hash": "af4f73237ce7a1b756df771628f9e0af"
+  },
+  "bitshrink/transforms/delta_byte.py": {
+    "mtime": 1794255586.0,
+    "seen": 1795260189.103347,
+    "ast_hash": "b49f55f5a0aab51fb5429db618e444c6",
+    "semantic_hash": "b49f55f5a0aab51fb5429db618e444c6"
+  },
+  "bitshrink/transforms/predictors.py": {
+    "mtime": 1794250654.0,
+    "seen": 1795260189.103348,
+    "ast_hash": "2dfb4dd64e10a3c78a67097c07051bbf",
+    "semantic_hash": "2dfb4dd64e10a3c78a67097c07051bbf"
+  },
+  "bitshrink/transforms/video_delta.py": {
+    "mtime": 1794250654.0,
+    "seen": 1795260189.103349,
+    "ast_hash": "0d1cd491196a8d24067de87ecf115073",
+    "semantic_hash": "0d1cd491196a8d24067de87ecf115073"
+  },
+  "desktop.py": {
+    "mtime": 1795263272.7369504,
+    "seen": 1795263379.7648041,
+    "ast_hash": "5649b4f82c5d2c22d6fec74c342ab185",
+    "semantic_hash": ""
+  },
+  "main.py": {
+    "mtime": 1794255093.0,
+    "seen": 1795260189.10335,
+    "ast_hash": "b878211a0b13754889f38a9d216c5829",
+    "semantic_hash": "b878211a0b13754889f38a9d216c5829"
+  },
+  "native/bitshrink_core.c": {
+    "mtime": 1795298787.3625624,
+    "seen": 1795299690.205611,
+    "ast_hash": "ed39f5d4d68f44dafcd2206c79c55747",
+    "semantic_hash": ""
+  },
+  "native/fuzz_core.c": {
+    "mtime": 1795299082.3318305,
+    "seen": 1795299690.205612,
+    "ast_hash": "992c55dcb25d8a05b7024b1969a85bac",
+    "semantic_hash": ""
+  },
+  "plugins/_template_algoritm.py": {
+    "mtime": 1794250655.0,
+    "seen": 1795260189.103353,
+    "ast_hash": "7d231fee559fabc0fbe00bd39383d282",
+    "semantic_hash": "7d231fee559fabc0fbe00bd39383d282"
+  },
+  "plugins/exemplu_plugins.py": {
+    "mtime": 1794255586.0,
+    "seen": 1795260189.103353,
+    "ast_hash": "8d6aedf1173564be6f4b7f3133783530",
+    "semantic_hash": "8d6aedf1173564be6f4b7f3133783530"
+  },
+  "porneste_linux.sh": {
+    "mtime": 1794842411.0,
+    "seen": 1795260189.1033542,
+    "ast_hash": "a2b13a882dff185a2d75f17fe55c7f83",
+    "semantic_hash": "a2b13a882dff185a2d75f17fe55c7f83"
+  },
+  "scripts/benchmark.py": {
+    "mtime": 1794256860.0,
+    "seen": 1795260189.103355,
+    "ast_hash": "d01b45a65a2ab8a242ecc617770da22d",
+    "semantic_hash": "d01b45a65a2ab8a242ecc617770da22d"
+  },
+  "scripts/build_native.py": {
+    "mtime": 1795266870.889015,
+    "seen": 1795266988.9806879,
+    "ast_hash": "48b6ea826323176e8115141ce39d50fc",
+    "semantic_hash": ""
+  },
+  "scripts/build_site.py": {
+    "mtime": 1795293525.3841376,
+    "seen": 1795293815.2457988,
+    "ast_hash": "76501f817cd6d1733028d49bb4557e8a",
+    "semantic_hash": ""
+  },
+  "scripts/package.py": {
+    "mtime": 1795277767.7055733,
+    "seen": 1795277805.530708,
+    "ast_hash": "c601d32c41ddc4af120f71a87f90e9bc",
+    "semantic_hash": ""
+  },
+  "tests/test_core.py": {
+    "mtime": 1794842418.0,
+    "seen": 1795260189.103359,
+    "ast_hash": "1130031e44e1d343070ce33e500b0151",
+    "semantic_hash": "1130031e44e1d343070ce33e500b0151"
+  },
+  "tests/test_plugins.py": {
+    "mtime": 1794250657.0,
+    "seen": 1795260189.10336,
+    "ast_hash": "d9c4257f0c2a55756e5a105103b1e129",
+    "semantic_hash": "d9c4257f0c2a55756e5a105103b1e129"
+  },
+  "tests/test_service.py": {
+    "mtime": 1795266679.48857,
+    "seen": 1795266988.9806972,
+    "ast_hash": "884e614233948b5a204d26898f205709",
+    "semantic_hash": ""
+  },
+  "website/config.js": {
+    "mtime": 1794842422.0,
+    "seen": 1795260189.1033611,
+    "ast_hash": "e9ffc7a7545b66174bcdab1ceae9f16e",
+    "semantic_hash": "e9ffc7a7545b66174bcdab1ceae9f16e"
+  },
+  "website/data.js": {
+    "mtime": 1795299637.4164126,
+    "seen": 1795299690.208663,
+    "ast_hash": "e0ca7a536aa768140e877493ad103783",
+    "semantic_hash": ""
+  },
+  "website/labview.js": {
+    "mtime": 1795299637.4177225,
+    "seen": 1795299690.2086651,
+    "ast_hash": "5708d482230f22236b43d5438fa932d4",
+    "semantic_hash": "5708d482230f22236b43d5438fa932d4"
+  },
+  "website/site.js": {
+    "mtime": 1795293511.719832,
+    "seen": 1795293815.24621,
+    "ast_hash": "82bbe61da403fe37ea5ac7c4eb711d12",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795375548.9559665,
+    "seen": 1795375806.8755388,
+    "ast_hash": "fcbeee103f0cfcb7517a1e1b1ec8d497",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795375554.2993886,
+    "seen": 1795375806.875541,
+    "ast_hash": "09c7028ccbdd07811a10e2215e7ae1a1",
+    "semantic_hash": ""
+  },
+  "RECAP_PROIECT.md": {
+    "mtime": 1794842410.0,
+    "seen": 1795260189.103366,
+    "ast_hash": "df8b183bd5ac2ca7308738880c73856f",
+    "semantic_hash": "df8b183bd5ac2ca7308738880c73856f"
+  },
+  "RECAP_SESIUNE.md": {
+    "mtime": 1795260821.1250613,
+    "seen": 1795263379.764829,
+    "ast_hash": "445aa1410614daa52015c649dedd0aba",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/index.html": {
+    "mtime": 1795294905.0054414,
+    "seen": 1795295591.901191,
+    "ast_hash": "25ca9e653dc2eff632d0ec911e30b8c7",
+    "semantic_hash": ""
+  },
+  "docs/CONCEPTIE.md": {
+    "mtime": 1794842423.0,
+    "seen": 1795260189.103369,
+    "ast_hash": "8e264294a0a8978ff8325a057db773fe",
+    "semantic_hash": "8e264294a0a8978ff8325a057db773fe"
+  },
+  "docs/DEPLOY.md": {
+    "mtime": 1795375548.954783,
+    "seen": 1795375806.875768,
+    "ast_hash": "4ab2dea015eadeb6ec3020d779a0f839",
+    "semantic_hash": ""
+  },
+  "docs/PACHETE.md": {
+    "mtime": 1795299670.8544867,
+    "seen": 1795299690.209354,
+    "ast_hash": "e03ed6514f85c19616783a06e605c088",
+    "semantic_hash": ""
+  },
+  "docs/SCA.md": {
+    "mtime": 1795299670.8540595,
+    "seen": 1795299690.209355,
+    "ast_hash": "6522eec00ad3a8c97150aef7a83a389c",
+    "semantic_hash": ""
+  },
+  "requirements-dev.txt": {
+    "mtime": 1795288946.3507628,
+    "seen": 1795290200.335874,
+    "ast_hash": "e76ef37a5b4af8a407ca8d54476faf74",
+    "semantic_hash": ""
+  },
+  "requirements-server.txt": {
+    "mtime": 1794255586.0,
+    "seen": 1795260189.103373,
+    "ast_hash": "2d2c577134604b011d26664648d5eac2",
+    "semantic_hash": "2d2c577134604b011d26664648d5eac2"
+  },
+  "requirements.txt": {
+    "mtime": 1795262654.5270948,
+    "seen": 1795263379.764839,
+    "ast_hash": "1ad5f9997fcd272b2743eacd02fe9e8c",
+    "semantic_hash": ""
+  },
+  "website/bitshrink-site.html": {
+    "mtime": 1795299637.4235518,
+    "seen": 1795299690.209619,
+    "ast_hash": "feaa32abf6bd3261e0ab36e1693a01d9",
+    "semantic_hash": ""
+  },
+  "website/index.html": {
+    "mtime": 1795293511.7207263,
+    "seen": 1795293815.246527,
+    "ast_hash": "84cd0d5cb07b2a2f90d453afc0472162",
+    "semantic_hash": ""
+  },
+  "bitshrink/bittrace.py": {
+    "mtime": 1795261809.1149895,
+    "seen": 1795263379.7647748,
+    "ast_hash": "299a85f2644221573276877628db3351",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/local.py": {
+    "mtime": 1795262463.9642975,
+    "seen": 1795263379.764789,
+    "ast_hash": "944c666d497b5f953600fc6afcb0b238",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/bits.js": {
+    "mtime": 1795262080.025798,
+    "seen": 1795263379.764791,
+    "ast_hash": "d1b44d16c639b4d476f1ed2a25b66b9a",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/bitview.js": {
+    "mtime": 1795293511.712533,
+    "seen": 1795293815.2443311,
+    "ast_hash": "756e9e49f8781027da013e95df3123cd",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/desk.js": {
+    "mtime": 1795294914.4632757,
+    "seen": 1795295591.8990521,
+    "ast_hash": "d7e69fada035c12e1805faa2196f64c1",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/progress.js": {
+    "mtime": 1795268818.9114628,
+    "seen": 1795277805.529702,
+    "ast_hash": "eb467817cd3dd1cbe8f4e5b8bc3a1b4a",
+    "semantic_hash": ""
+  },
+  "porneste_mac.sh": {
+    "mtime": 1794842412.0,
+    "seen": 1795263379.764812,
+    "ast_hash": "9c6e81ae80e44a9715a5731c66497237",
+    "semantic_hash": ""
+  },
+  "scripts/make_icons.py": {
+    "mtime": 1795277767.7059247,
+    "seen": 1795277805.530707,
+    "ast_hash": "3889d86b5289b6dd2ee1a80d6f520df4",
+    "semantic_hash": ""
+  },
+  "tests/test_desktop.py": {
+    "mtime": 1795262370.608347,
+    "seen": 1795263379.764819,
+    "ast_hash": "e5e1fb1e7af6492879a758f2c1bfcd3c",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/progress.html": {
+    "mtime": 1795268818.9186094,
+    "seen": 1795277805.531102,
+    "ast_hash": "b09b2be0b2e86eebd6938d212bc1af23",
+    "semantic_hash": ""
+  },
+  "tests/test_sca2.py": {
+    "mtime": 1795298873.08135,
+    "seen": 1795299690.208334,
+    "ast_hash": "e3fcda6cb112a67c4bc4afe16265ede3",
+    "semantic_hash": ""
+  },
+  "native/lib/bitshrink.h": {
+    "mtime": 1795296509.8909357,
+    "seen": 1795296799.2029288,
+    "ast_hash": "41b6f2757c880bd82cb96f8ef6b7e1f8",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_advisor.c": {
+    "mtime": 1795299490.2355049,
+    "seen": 1795299690.205718,
+    "ast_hash": "6af9da2a41f7feda75629f9235854d79",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_archive.c": {
+    "mtime": 1795296509.8893433,
+    "seen": 1795296799.202965,
+    "ast_hash": "75bcb573497bfcab6021b5775a486932",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_crypto.c": {
+    "mtime": 1795282383.2174933,
+    "seen": 1795282545.11967,
+    "ast_hash": "b1c7fe692c32958d723c4b374391235c",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_fs.c": {
+    "mtime": 1795268195.7917764,
+    "seen": 1795268389.530556,
+    "ast_hash": "2f42fd389172b9d32843d48ddf96b6d0",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_fs.h": {
+    "mtime": 1795268195.79137,
+    "seen": 1795268389.530557,
+    "ast_hash": "56f6d07cda682e1fe0344a446b8b1a04",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_internal.h": {
+    "mtime": 1795267744.3501525,
+    "seen": 1795268389.5305579,
+    "ast_hash": "9fc7dbdf2892facc5ebf84b57c722688",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_json.c": {
+    "mtime": 1795267553.7102733,
+    "seen": 1795268389.53056,
+    "ast_hash": "a31c260871d4bb88657d2cb7cb28c755",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_lib.h": {
+    "mtime": 1795299268.0112934,
+    "seen": 1795299690.206333,
+    "ast_hash": "e23b06a54a29d1ad3b7966d49cad9cf5",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_quick.c": {
+    "mtime": 1795299268.0107424,
+    "seen": 1795299690.2063339,
+    "ast_hash": "8ee2aa01215e2d06aa1394495733d3b3",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_registry.c": {
+    "mtime": 1795298856.4938505,
+    "seen": 1795299690.206336,
+    "ast_hash": "c0c1d3b93b78229028b4dffe3f881a3c",
+    "semantic_hash": ""
+  },
+  "native/lib/bs_trace.c": {
+    "mtime": 1795268223.5830414,
+    "seen": 1795268389.530564,
+    "ast_hash": "9f4fd503f2f496b68370b2282f183632",
+    "semantic_hash": ""
+  },
+  "tests/test_libc.py": {
+    "mtime": 1795277673.388041,
+    "seen": 1795277805.5307782,
+    "ast_hash": "1bf44c2454b8d8c07aae293f145fabad",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/boot.js": {
+    "mtime": 1795268505.1884112,
+    "seen": 1795277805.529587,
+    "ast_hash": "67af4e31ae7dc2ec5d3c29ccb72d708e",
+    "semantic_hash": ""
+  },
+  "native/app/api.c": {
+    "mtime": 1795296509.8901033,
+    "seen": 1795296799.202461,
+    "ast_hash": "5a30fa98f4dc45efe94f347417ad2b4b",
+    "semantic_hash": ""
+  },
+  "native/app/app.h": {
+    "mtime": 1795294666.2396014,
+    "seen": 1795295591.899488,
+    "ast_hash": "3ce075562533787d9c8fa2dcc627f14d",
+    "semantic_hash": ""
+  },
+  "native/app/demo.c": {
+    "mtime": 1795268606.4278393,
+    "seen": 1795277805.529985,
+    "ast_hash": "1b30012fb002fd3d22421552a5da545c",
+    "semantic_hash": ""
+  },
+  "native/app/http.c": {
+    "mtime": 1795269016.6186693,
+    "seen": 1795277805.5299861,
+    "ast_hash": "332f68da57282c5cc51ee8bb18079983",
+    "semantic_hash": ""
+  },
+  "native/app/http.h": {
+    "mtime": 1795268429.7740624,
+    "seen": 1795277805.529987,
+    "ast_hash": "301a84821f83de796eb081ae23710780",
+    "semantic_hash": ""
+  },
+  "native/app/integrate.c": {
+    "mtime": 1795294754.316229,
+    "seen": 1795295591.899589,
+    "ast_hash": "38eca7b8807cd4893ef770bceed81227",
+    "semantic_hash": ""
+  },
+  "native/app/lab.c": {
+    "mtime": 1795268606.471139,
+    "seen": 1795277805.529989,
+    "ast_hash": "95878ef1507655eee4c06937983bd5d3",
+    "semantic_hash": ""
+  },
+  "native/app/main.c": {
+    "mtime": 1795294666.239816,
+    "seen": 1795295591.899623,
+    "ast_hash": "edb07f6151d8ce1e344864f7774f6fee",
+    "semantic_hash": ""
+  },
+  "native/app/plat.h": {
+    "mtime": 1795281712.4002259,
+    "seen": 1795282545.1193979,
+    "ast_hash": "77c5df0c6162a434792c890d852b86f0",
+    "semantic_hash": ""
+  },
+  "native/app/win_gtk.c": {
+    "mtime": 1795269139.4763596,
+    "seen": 1795277805.5299919,
+    "ast_hash": "11b234f0e9b2c79c5d4bd4906a757471",
+    "semantic_hash": ""
+  },
+  "native/app/win_mac.c": {
+    "mtime": 1795294021.169107,
+    "seen": 1795294343.9140139,
+    "ast_hash": "895f5ee46609f5a72f509f558e38e6c5",
+    "semantic_hash": ""
+  },
+  "native/app/win_none.c": {
+    "mtime": 1795268999.7404358,
+    "seen": 1795277805.529993,
+    "ast_hash": "e9e4fd682bfa4a8ad787b37ad41d408a",
+    "semantic_hash": ""
+  },
+  "native/app/win_win.c": {
+    "mtime": 1795269191.8441935,
+    "seen": 1795277805.529994,
+    "ast_hash": "6fff394fff108addf5b647d2f366b690",
+    "semantic_hash": ""
+  },
+  "scripts/build_app.py": {
+    "mtime": 1795277588.0102606,
+    "seen": 1795277805.530637,
+    "ast_hash": "72665790c97dd0f6a2a96d3d44b875d7",
+    "semantic_hash": ""
+  },
+  "scripts/embed_static.py": {
+    "mtime": 1795281786.4510303,
+    "seen": 1795282545.120136,
+    "ast_hash": "16e75b92bc6274639b24b5c0513b11df",
+    "semantic_hash": ""
+  },
+  "tests/test_app_c.py": {
+    "mtime": 1795296610.839317,
+    "seen": 1795296799.2036102,
+    "ast_hash": "7ac2c33b4d583df9ffd0afb832fee14c",
+    "semantic_hash": ""
+  },
+  "native/app/wasm_api.c": {
+    "mtime": 1795282393.622219,
+    "seen": 1795282545.1193988,
+    "ast_hash": "25a487fa8db284c43fad3373f4fef567",
+    "semantic_hash": ""
+  },
+  "scripts/build_web.py": {
+    "mtime": 1795294155.8901124,
+    "seen": 1795294343.91474,
+    "ast_hash": "7a96f9edac30ffac1244e5b42b2fd1b3",
+    "semantic_hash": ""
+  },
+  "web/bitshrink-worker.js": {
+    "mtime": 1795281747.2639527,
+    "seen": 1795282545.120395,
+    "ast_hash": "8a3b22963a7fd5cb19135279e796994c",
+    "semantic_hash": ""
+  },
+  "web/wasm-shim.js": {
+    "mtime": 1795281747.293829,
+    "seen": 1795282545.1203961,
+    "ast_hash": "06c17b64f1430235bf4cf1a6c17abffd",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/explain.js": {
+    "mtime": 1795293629.7859194,
+    "seen": 1795293815.244401,
+    "ast_hash": "ebbae72df2f85178b8f31b5f9eea025c",
+    "semantic_hash": ""
+  },
+  "scripts/gazduieste_site.py": {
+    "mtime": 1795375430.3134322,
+    "seen": 1795375806.8748438,
+    "ast_hash": "d4e2e0d75d5337105b3ffad75350599d",
+    "semantic_hash": ""
+  },
+  "tests/test_explain.py": {
+    "mtime": 1795294168.6094556,
+    "seen": 1795294343.914935,
+    "ast_hash": "a7bf53d05aa05e2e0597d31a9e802fbf",
+    "semantic_hash": ""
+  },
+  "website/explain.js": {
+    "mtime": 1795299637.4191694,
+    "seen": 1795299690.2086642,
+    "ast_hash": "ebbae72df2f85178b8f31b5f9eea025c",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/tipuri.js": {
+    "mtime": 1795299622.2562854,
+    "seen": 1795299690.202854,
+    "ast_hash": "e0d5f7d3fcfdfdbf90ef57b27167da8e",
+    "semantic_hash": ""
+  },
+  "scripts/analiza_fisiere.py": {
+    "mtime": 1795292954.2826202,
+    "seen": 1795293815.245709,
+    "ast_hash": "ae4431c43e02832fe1a7f50b7387e3fe",
+    "semantic_hash": ""
+  },
+  "website/tipuri.js": {
+    "mtime": 1795299637.4198327,
+    "seen": 1795299690.208765,
+    "ast_hash": "e0d5f7d3fcfdfdbf90ef57b27167da8e",
+    "semantic_hash": ""
+  },
+  "docs/ANALIZA_FISIERE.md": {
+    "mtime": 1795299622.2571182,
+    "seen": 1795299690.2091572,
+    "ast_hash": "028572fb2ea393d177ad6b3ace999c71",
+    "semantic_hash": ""
+  },
+  "bitshrink/service/static/folder.js": {
+    "mtime": 1795293998.7375185,
+    "seen": 1795294343.913352,
+    "ast_hash": "f104dd3af477cec9ea93934e04e83cb5",
+    "semantic_hash": ""
+  },
+  "bitshrink/transforms/tar_split.py": {
+    "mtime": 1795296104.7119873,
+    "seen": 1795296799.202367,
+    "ast_hash": "7fcb82fad7f139453d0cc925caec5b2e",
+    "semantic_hash": ""
+  },
+  "native/mini/bshk.c": {
+    "mtime": 1795299396.619625,
+    "seen": 1795299690.2064471,
+    "ast_hash": "60606ba24f18baff44a6fc9e97d734e9",
+    "semantic_hash": ""
+  },
+  "scripts/build_mini.py": {
+    "mtime": 1795299348.3718483,
+    "seen": 1795299690.207111,
+    "ast_hash": "c07b12826b070f8aee5d95975c57f609",
+    "semantic_hash": ""
+  },
+  "tests/test_mini.py": {
+    "mtime": 1795299416.6229436,
+    "seen": 1795299690.2082381,
+    "ast_hash": "f5cf0614a0bbfe6141ab8fd7c31b2460",
+    "semantic_hash": ""
+  },
+  "tests/test_gazduire.py": {
+    "mtime": 1795375479.587058,
+    "seen": 1795375806.875066,
+    "ast_hash": "92bf4da6da63da2eadbab190b07c66e9",
+    "semantic_hash": ""
+  }
+}
